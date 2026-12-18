@@ -1,12 +1,47 @@
 # Hero Cycle
 
-Bicycle selling site. User can see cycles, order a cycle, give review and pay by card.
-Admin can add/update cycle, see all orders and make admin.
+Bicycle selling website. User can see cycles, order a cycle, give review and pay by card.
+Admin can add/update/delete cycle, see all orders and make admin.
 
-Client side made with React, React Router, Firebase Authentication and Stripe.
-Server side is in the Hero-Cycle-Server repo.
+## Live Link
 
-## Run in local
+- Website: https://hero-cycle.netlify.app
+- Server API: https://hero-cycle-server.netlify.app/api/cycles
+
+## Server Repo
+
+Backend code is in this repo: https://github.com/sharfuddinzishan/Hero-Cycle-Server
+
+## Features
+
+### User
+
+- See all cycles with model, price, frame size, weight and category
+- See single cycle details
+- Login / Register with Email and Google (Firebase Authentication)
+- Order a cycle (login needed)
+- See own orders, cancel order
+- Pay by card (Stripe)
+- Give review, see all reviews
+
+### Admin
+
+- Add new cycle
+- Update and delete cycle
+- See all orders, update order status, delete order
+- Make another user admin
+
+## Technology
+
+- React 19
+- React Router 7
+- Vite
+- Bootstrap 5
+- Firebase Authentication
+- Axios
+- Stripe
+
+## Run in Local
 
 ```
 npm install
@@ -15,6 +50,7 @@ npm run dev
 
 Before run, copy `.env.example` to `.env` and put your own values.
 Server also need to run, otherwise cycle/review will not load.
+Server repo: https://github.com/sharfuddinzishan/Hero-Cycle-Server
 
 ## Env
 
@@ -30,3 +66,5 @@ Server also need to run, otherwise cycle/review will not load.
 2. Add the env variables above in Netlify site settings.
    `VITE_API_URL` will be the server Netlify site link + `/api`.
 3. Deploy.
+4. Add the live site domain in Firebase Authentication authorized domains,
+   otherwise Google login will not work.
