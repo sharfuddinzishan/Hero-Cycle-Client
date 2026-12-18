@@ -1,3 +1,4 @@
+import { API_URL } from '../api';
 import axios from 'axios';
 import { useState, useEffect } from 'react';
 
@@ -6,7 +7,7 @@ export const useCycles = () => {
     const [loader, setLoader] = useState(false);
     useEffect(() => {
         setLoader(true);
-        let url = "https://hero-cycle-server-side-production.up.railway.app/cycles";
+        let url = `${API_URL}/cycles`;
         axios.get(url)
             .then(result => {
                 if (result.data) {

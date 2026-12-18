@@ -1,3 +1,4 @@
+import { API_URL } from '../../api';
 import { CardElement, useElements, useStripe } from '@stripe/react-stripe-js';
 import axios from 'axios';
 import React,{useState,useEffect} from 'react';
@@ -17,7 +18,7 @@ const CheckOutForm = ({orderID,OrderPrice}) => {
 
     
     useEffect(()=>{
-                axios.post('https://hero-cycle-server-side-production.up.railway.app/create-payment-intent', {price})
+                axios.post(`${API_URL}/create-payment-intent`, {price})
             .then(data => {
                 console.log('Data ',data)
                if(data.data?.clientSecret){
@@ -72,7 +73,7 @@ else{
     transactionID:paymentIntent.id,
     getOrderId:getOrderId
 }
-    axios.put(`https://hero-cycle-server-side-production.up.railway.app/payment/order`, {transationDetails})
+    axios.put(`${API_URL}/payment/order`, {transationDetails})
             .then(result => {
                 if (result.data.status === 401) { console.log('Payment Failed') }
                 else {

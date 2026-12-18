@@ -1,7 +1,8 @@
+import { API_URL } from '../../api';
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useParams } from 'react-router';
+import { useParams } from 'react-router-dom';
 import useAuth from '../../Hooks/useAuth';
 
 const SingleBicycleDetails = (props) => {
@@ -19,7 +20,7 @@ const SingleBicycleDetails = (props) => {
 
     useEffect(() => {
         setLoading(true)
-        axios.get(`https://hero-cycle-server-side-production.up.railway.app/cycles/${cycleID}`)
+        axios.get(`${API_URL}/cycles/${cycleID}`)
             .then(result => {
                 if (result?.data?.model) {
                     setSingleCycleInfo(result.data);

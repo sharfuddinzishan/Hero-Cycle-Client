@@ -1,3 +1,4 @@
+import { API_URL } from '../../../api';
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -18,7 +19,7 @@ const MyOrders = () => {
 
     useEffect(() => {
         setLoader(true);
-        let url = `https://hero-cycle-server-side-production.up.railway.app/user/orders?email=${user?.email}`
+        let url = `${API_URL}/user/orders?email=${user?.email}`
         axios.get(url)
             .then(result => {
                 console.log(result?.data.length)
@@ -40,7 +41,7 @@ const MyOrders = () => {
         if (prompt === true) {
             setRefreshed(false);
             
-                axios.put(`https://hero-cycle-server-side-production.up.railway.app/order/${orderID}?action=cancel`, { headers })
+                axios.put(`${API_URL}/order/${orderID}?action=cancel`, { headers })
                     .then(result => {
                         // console.log(result)
                         if (result.data.modifiedCount === '0') { alert('Failed'); setRefreshed(false) }
@@ -58,7 +59,7 @@ const MyOrders = () => {
         if (prompt === true) {
             setRefreshed(false);
             // console.log(headers)
-            orderStatus !== 'confirm' && axios.delete(`https://hero-cycle-server-side-production.up.railway.app/order/${orderID}`, { headers })
+            orderStatus !== 'confirm' && axios.delete(`${API_URL}/order/${orderID}`, { headers })
                 .then(result => {
                     // console.log(result)
                     if (result.data.deletedCount === '0') { alert('Failed'); setRefreshed(false) }
@@ -124,7 +125,7 @@ const MyOrders = () => {
                                             Delete Order
                                         </button>
                                         {                                        
-                                        !order?.paid && <Link className="nav-link" to={`payments/${order._id}`}>
+                                        !order?.paid && <Link className="nav-link" to={`/dashboard/user/show/payments/${order._id}`}>
                                                     Pay
                                                 </Link>}
                                     </div>

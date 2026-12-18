@@ -1,17 +1,19 @@
+import { API_URL } from '../../../api';
 import { Elements } from '@stripe/react-stripe-js';
 import React,{useEffect,useState} from 'react';
 import CheckOutForm from '../../CheckOutForm/CheckOutForm';
 import { loadStripe } from '@stripe/stripe-js';
-import { useParams } from 'react-router';
+import { useParams } from 'react-router-dom';
 import axios from 'axios';
-const stripePromise = loadStripe('pk_test_51MG8OnLUdVsXgAcpVm4o3fMg9h2K1GdYu6TiS8mOdGWHvxlxNYX0yDZ9Bl9T4O4aPVegfrpIKnMPuE0oUIauQx3t00jNBOknRl');
+const stripeKey = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY;
+const stripePromise = stripeKey ? loadStripe(stripeKey) : null;
 
 const Pay = () => {
     const {orderID}=useParams();
     const [getSingleOrderDetails, setSingleOrderDetails] = useState({});
     const [load,setLoad]=useState(false)
     useEffect(() => {
-        orderID && axios.get(`https://hero-cycle-server-side-production.up.railway.app/orders/${orderID}`)
+        orderID && axios.get(`${API_URL}/orders/${orderID}`)
             .then(result => {
                 // console.log(result)
                 // console.log(result.data)
@@ -33,7 +35,12 @@ const Pay = () => {
                 We Confirm Bkash Payment Order By Manually Phone Call</p>
         <div className='card w-100'>
 {
-        load && getSingleOrderDetails?.orderStatus!=="confirm" && <div className="card-body">
+        load && getSingleOrderDetails?.orderStatus!=="confirm" && !stripePromise && <div className="card-body">
+                  <p className="text-center">Payment is not set up yet.</p>
+                </div>
+}
+{
+        load && getSingleOrderDetails?.orderStatus!=="confirm" && stripePromise && <div className="card-body">
                   <Elements stripe={stripePromise}>
                            <CheckOutForm orderID={getSingleOrderDetails._id} 
                            OrderPrice={getSingleOrderDetails.price} />

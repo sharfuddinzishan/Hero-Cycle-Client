@@ -1,26 +1,11 @@
 import React from 'react';
-import { Redirect } from 'react-router';
+import { Navigate } from 'react-router-dom';
 import useAuth from '../Hooks/useAuth';
-import { Route } from 'react-router-dom';
 
-const UserRoute = ({ children, ...rest }) => {
+const UserRoute = ({ children }) => {
     const { isAdmin, loadingAdmin, user } = useAuth();
     if (loadingAdmin) return 'Loading';
-    return (
-        <Route
-            {...rest}
-            render={
-                ({ location }) =>
-                    user.email && !isAdmin ? (children) : (
-                        <Redirect
-                            to={{
-                                pathname: "/",
-                                state: { from: location }
-                            }}>
-                        </Redirect>
-                    )}
-        />
-    );
+    return user.email && !isAdmin ? children : <Navigate to="/" replace />;
 };
 
 export default UserRoute;

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useHistory, useLocation } from 'react-router';
+import { useNavigate, useLocation } from 'react-router-dom';
 import initialization from '../../../../firebase/firebaseInitialize';
 import useAuth from '../../../../Hooks/useAuth';
 
@@ -9,7 +9,7 @@ const Register = () => {
     const { createUser, error } = useAuth();
     const [userInfo, setUserInfo] = useState({});
     const location = useLocation();
-    const history = useHistory();
+    const navigate = useNavigate();
     const redirect_uri = location.state?.from || '/home';
 
     // Get Input Values from registration field 
@@ -22,7 +22,7 @@ const Register = () => {
     const handleRegistrationForm = (e) => {
         e.preventDefault();
         if (userInfo.pass === userInfo.pass2) {
-            createUser(userInfo.email, userInfo.pass, userInfo.userName, history, redirect_uri);
+            createUser(userInfo.email, userInfo.pass, userInfo.userName, navigate, redirect_uri);
         }
         else {
             alert('Password Not Matched');

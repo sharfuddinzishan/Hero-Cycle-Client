@@ -1,3 +1,4 @@
+import { API_URL } from '../../../api';
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import useAuth from '../../../Hooks/useAuth';
@@ -17,7 +18,7 @@ const AllOrders = () => {
 
     useEffect(() => {
         setLoader(true);
-        let url = `https://hero-cycle-server-side-production.up.railway.app/user/orders`
+        let url = `${API_URL}/user/orders`
         axios.get(url)
             .then(result => {
                 if (result.data.length) {
@@ -41,7 +42,7 @@ const AllOrders = () => {
         if (prompt === true) {
             setRefreshed(false);
             orderStatus === 'cancel' ||
-                axios.put(`https://hero-cycle-server-side-production.up.railway.app/order/${orderID}?action=cancel`, { headers })
+                axios.put(`${API_URL}/order/${orderID}?action=cancel`, { headers })
                     .then(result => {
                         if (result.data.modifiedCount === '0') { alert('Failed'); setRefreshed(false) }
                         else setRefreshed(true);
@@ -58,7 +59,7 @@ const AllOrders = () => {
         if (prompt === true) {
             setRefreshed(false);
             // console.log(headers)
-            axios.delete(`https://hero-cycle-server-side-production.up.railway.app/order/${orderID}`, { headers })
+            axios.delete(`${API_URL}/order/${orderID}`, { headers })
                 .then(result => {
                     if (result.data.deletedCount === '0') { alert('Failed'); setRefreshed(false) }
                     else setRefreshed(true);

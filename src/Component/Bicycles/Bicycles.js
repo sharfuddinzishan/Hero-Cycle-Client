@@ -1,3 +1,4 @@
+import { API_URL } from '../../api';
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import Bicycle from '../Bicycle/Bicycle';
@@ -12,7 +13,7 @@ const Bicycles = (props) => {
     }
     useEffect(() => {
         setLoader(true);
-        let url = `https://hero-cycle-server-side-production.up.railway.app/cycles?limit=${limitShowCycle}`;
+        let url = `${API_URL}/cycles?limit=${limitShowCycle}`;
         axios.get(url)
             .then(result => {
                 if (result.data) {

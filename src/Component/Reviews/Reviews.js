@@ -1,3 +1,4 @@
+import { API_URL } from '../../api';
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import Rating from 'react-rating';
@@ -7,7 +8,7 @@ const Reviews = () => {
     const [reviews, setReviews] = useState([]);
     useEffect(() => {
         setLoadingReview(false);
-        axios.get('https://hero-cycle-server-side-production.up.railway.app/reviews')
+        axios.get(`${API_URL}/reviews`)
             .then(result => {
                 if (result.data) {
                     setReviews(result.data)

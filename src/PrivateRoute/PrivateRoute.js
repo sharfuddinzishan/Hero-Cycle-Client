@@ -1,26 +1,12 @@
 import React from 'react';
-import { Redirect } from 'react-router';
+import { Navigate, useLocation } from 'react-router-dom';
 import useAuth from './../Hooks/useAuth';
-import { Route } from 'react-router-dom';
 
-const PrivateRoute = ({ children, ...rest }) => {
+const PrivateRoute = ({ children }) => {
     const { user, loading } = useAuth();
+    const location = useLocation();
     if (loading) return 'loading';
-    return (
-        <Route
-            {...rest}
-            render={
-                ({ location }) =>
-                    user.email ? (children) : (
-                        <Redirect
-                            to={{
-                                pathname: "/account",
-                                state: { from: location }
-                            }}>
-                        </Redirect>
-                    )}
-        />
-    );
+    return user.email ? children : <Navigate to="/account" state={{ from: location }} replace />;
 };
 
 export default PrivateRoute;

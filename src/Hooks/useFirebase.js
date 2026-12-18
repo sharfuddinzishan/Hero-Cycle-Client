@@ -1,3 +1,4 @@
+import { API_URL } from '../api';
 import { useEffect, useState } from 'react';
 import initialization from './../firebase/firebaseInitialize';
 import {
@@ -7,27 +8,28 @@ import {
 } from "firebase/auth";
 import axios from 'axios';
 
-initialization();
+const firebaseApp = initialization();
 const useFirebase = () => {
     const [user, setUser] = useState({});
     let [loading, setLoading] = useState(true)
     let [loadingAdmin, setLoadingAdmin] = useState(true)
     let [error, setError] = useState(false);
-    const auth = getAuth();
+    const auth = firebaseApp ? getAuth() : null;
     const googleProvider = new GoogleAuthProvider();
     const [isAdmin, setIsAdmin] = useState(false);
 
-    const signInGoogle = (history, redirect_uri) => {
+    const signInGoogle = (navigate, redirect_uri) => {
         setError('');
+        if (!auth) { setError('Firebase is not set up yet.'); return; }
         signInWithPopup(auth, googleProvider)
             .then(response => {
                 setUser(response.user);
                 addUserToDB(response.user.email, response.user.displayName, true)
                 if (isAdmin) {
-                    history.replace('/dashboard');
+                    navigate('/dashboard', { replace: true });
                 }
                 else {
-                    history.replace(redirect_uri);
+                    navigate(redirect_uri, { replace: true });
                 }
             })
             .catch(error => setError(error.message))
@@ -36,8 +38,9 @@ const useFirebase = () => {
             });
     }
 
-    const createUser = (email, pass, uname, history, redirect_uri) => {
+    const createUser = (email, pass, uname, navigate, redirect_uri) => {
         setError('');
+        if (!auth) { setError('Firebase is not set up yet.'); return; }
         createUserWithEmailAndPassword(auth, email, pass)
             .then((result) => {
                 // // Update user by providing nrewly registerd person name 
@@ -48,7 +51,7 @@ const useFirebase = () => {
                 }
                 setUser(newUser);
                 addUserToDB(email, uname, false)
-                history.push(redirect_uri);
+                navigate(redirect_uri);
                 sendVerification();
             })
             .catch(error => {
@@ -69,16 +72,17 @@ const useFirebase = () => {
             .finally(() => setLoading(false));
     }
 
-    const signInEmailPass = (email, pass, history, redirect_uri) => {
+    const signInEmailPass = (email, pass, navigate, redirect_uri) => {
         setError('');
+        if (!auth) { setError('Firebase is not set up yet.'); return; }
         signInWithEmailAndPassword(auth, email, pass)
             .then(response => {
                 setUser(response.user);
                 if (isAdmin) {
-                    history.replace('/dashboard');
+                    navigate('/dashboard', { replace: true });
                 }
                 else {
-                    history.replace(redirect_uri);
+                    navigate(redirect_uri, { replace: true });
                 }
             })
             .catch(error => setError(error.message))
@@ -86,12 +90,12 @@ const useFirebase = () => {
     }
 
     const addUserToDB = (email, userName, isGoogleSignIn) => {
-        let url = `https://hero-cycle-server-side-production.up.railway.app/user?email=${email}`
+        let url = `${API_URL}/user?email=${email}`
         axios.get(url)
             .then(result => {
                 if ((isGoogleSignIn && !result.data.email) || !isGoogleSignIn) {
                     const newUser = { email, userName, role: 'user' }
-                    axios.post(`https://hero-cycle-server-side-production.up.railway.app/users`, newUser)
+                    axios.post(`${API_URL}/users`, newUser)
                         .then(result => {
                             setUserFullName(userName);
                             alert('User Registered Successfully!')
@@ -104,20 +108,26 @@ const useFirebase = () => {
 
     const logOut = () => {
         setError('')
+        if (!auth) { setUser({}); return; }
         setLoading(true);
         signOut(auth)
             .then(() => setUser({}))
             .catch(error => setError(error.message))
             .finally(() => setLoading(false));
     }
-    const sendVerification = () => sendEmailVerification(auth.currentUser);
+    const sendVerification = () => auth?.currentUser && sendEmailVerification(auth.currentUser);
 
     useEffect(() => {
+        if (!auth) {
+            setLoading(false);
+            setLoadingAdmin(false);
+            return;
+        }
         // For performance unsubscribe used 
         const unsubscribe = onAuthStateChanged(auth, user => {
             setError('')
             if (user) {
-                let url = `https://hero-cycle-server-side-production.up.railway.app/user/admin?email=${user.email}`;
+                let url = `${API_URL}/user/admin?email=${user.email}`;
                 axios.get(url)
                     .then(result => {
                         if (result.data) {
@@ -127,6 +137,7 @@ const useFirebase = () => {
                             setIsAdmin(false);
                         }
                     })
+                    .catch(() => setIsAdmin(false))
                     .finally(() => setLoadingAdmin(false))
                 getIdToken(user)
                     .then(tokenID => localStorage.setItem('tokenID', tokenID));
@@ -134,6 +145,7 @@ const useFirebase = () => {
             }
             else {
                 setUser({});
+                setLoadingAdmin(false);
             }
             setLoading(false);
         });
@@ -141,7 +153,7 @@ const useFirebase = () => {
     }, [auth]);
 
     // useEffect(() => {
-    //     let url = `https://hero-cycle-server-side-production.up.railway.app/user/admin?email=${user.email}`;
+    //     let url = `${API_URL}/user/admin?email=${user.email}`;
     //     axios.get(url)
     //         .then(result => {
     //             if (result.data) {

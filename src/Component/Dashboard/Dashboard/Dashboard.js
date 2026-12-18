@@ -11,16 +11,15 @@ import MyReviews from '../../User/MyReviews/MyReviews'
 import Pay from '../../User/Pay/Pay'
 import AdminRoute from '../../../PrivateRoute/AdminRoute'
 import {
-    Switch,
-    Route,
-    useRouteMatch
+    Routes,
+    Route
 } from "react-router-dom";
 import useFirebase from '../../../Hooks/useFirebase';
 import MakeAdmin from '../../Admin/MakeAdmin/MakeAdmin';
 import UserRoute from './../../../PrivateRoute/UserRoute';
 
 const Dashboard = () => {
-    let { path, url } = useRouteMatch();
+    let url = '/dashboard';
     let { isAdmin, logOut,loadingAdmin } = useFirebase();
     if (loadingAdmin) return <div className='text-center'>
         <div className="spinner-border text-primary" role="status">
@@ -58,10 +57,7 @@ const Dashboard = () => {
                             <li className="bg-secondary mb-1 text-center">
                                 <NavLink className="nav-link text-light"
                                     to={`${url}`}
-                                    activeStyle={{
-                                        fontWeight: "bold",
-                                        color: "#636"
-                                    }}>
+                                    style={({ isActive }) => isActive ? { fontWeight: "bold", color: "#636" } : undefined}>
                                     Dashboard Home
                                 </NavLink>
                             </li>
@@ -70,40 +66,28 @@ const Dashboard = () => {
                                     <li className="bg-info mb-1 text-center">
                                         <NavLink className="nav-link text-light"
                                             to={`${url}/admin/add/bycycle`}
-                                            activeStyle={{
-                                                fontWeight: "bold",
-                                                color: "#636"
-                                            }}>
+                                            style={({ isActive }) => isActive ? { fontWeight: "bold", color: "#636" } : undefined}>
                                             Add Bicycle
                                         </NavLink>
                                     </li>
                                     <li className="bg-info mb-1 text-center">
                                         <NavLink className="nav-link text-light"
                                             to={`${url}/admin/show/bicycles`}
-                                            activeStyle={{
-                                                fontWeight: "bold",
-                                                color: "#636"
-                                            }}>
+                                            style={({ isActive }) => isActive ? { fontWeight: "bold", color: "#636" } : undefined}>
                                             All Bicycles
                                         </NavLink>
                                     </li>
                                     <li className="bg-info mb-1 text-center">
                                         <NavLink className="nav-link text-light"
                                             to={`${url}/admin/show/orders`}
-                                            activeStyle={{
-                                                fontWeight: "bold",
-                                                color: "#636"
-                                            }}>
+                                            style={({ isActive }) => isActive ? { fontWeight: "bold", color: "#636" } : undefined}>
                                             All Orders
                                         </NavLink>
                                     </li>
                                     {/* <li className="bg-info mb-1 text-center">
                                         <NavLink className="nav-link text-light"
                                             to={`${url}/admin/makeadmin`}
-                                            activeStyle={{
-                                                fontWeight: "bold",
-                                                color: "#636"
-                                            }}>
+                                            style={({ isActive }) => isActive ? { fontWeight: "bold", color: "#636" } : undefined}>
                                             Make Admin
                                         </NavLink>
                                     </li> */}
@@ -115,40 +99,28 @@ const Dashboard = () => {
                                     <li className="bg-info mb-1 text-center">
                                         <NavLink className="nav-link text-light"
                                             to={`${url}/user/show/orders`}
-                                            activeStyle={{
-                                                fontWeight: "bold",
-                                                color: "#636"
-                                            }}>
+                                            style={({ isActive }) => isActive ? { fontWeight: "bold", color: "#636" } : undefined}>
                                             My Orders
                                         </NavLink>
                                     </li>
                                     <li className="bg-info mb-1 text-center">
                                         <NavLink className="nav-link text-light"
                                             to={`${url}/user/payments`}
-                                            activeStyle={{
-                                                fontWeight: "bold",
-                                                color: "#636"
-                                            }}>
+                                            style={({ isActive }) => isActive ? { fontWeight: "bold", color: "#636" } : undefined}>
                                             Pay
                                         </NavLink>
                                     </li>
                                     <li className="bg-info mb-1 text-center">
                                         <NavLink className="nav-link text-light"
                                             to={`${url}/user/add/reviews`}
-                                            activeStyle={{
-                                                fontWeight: "bold",
-                                                color: "#636"
-                                            }}>
+                                            style={({ isActive }) => isActive ? { fontWeight: "bold", color: "#636" } : undefined}>
                                             Add Reviews
                                         </NavLink>
                                     </li>
                                     <li className="bg-info mb-1 text-center">
                                         <NavLink className="nav-link text-light"
                                             to={`${url}/user/show/reviews`}
-                                            activeStyle={{
-                                                fontWeight: "bold",
-                                                color: "#636"
-                                            }}>
+                                            style={({ isActive }) => isActive ? { fontWeight: "bold", color: "#636" } : undefined}>
                                             All Reviews
                                         </NavLink>
                                     </li>
@@ -157,48 +129,25 @@ const Dashboard = () => {
                             <li className="bg-info mb-1 text-center">
                                 <NavLink onClick={logOut} className="nav-link text-light"
                                     to="/"
-                                    activeStyle={{
-                                        fontWeight: "bold",
-                                        color: "#636"
-                                    }}>
+                                    style={({ isActive }) => isActive ? { fontWeight: "bold", color: "#636" } : undefined}>
                                     LogOut
                                 </NavLink>
                             </li>
                         </ul>
                     </div>
                     <div className="col-8 col-md-9">
-                        <Switch>
-                            <Route exact path={path}>
-                                <DashBoardHome></DashBoardHome>
-                            </Route>
-                            <AdminRoute path={`${path}/admin/add/bycycle`}>
-                                <AddBicycle></AddBicycle>
-                            </AdminRoute>
-                            <AdminRoute path={`${path}/admin/show/bicycles`}>
-                                <AllBicycles></AllBicycles>
-                            </AdminRoute>
-                            <AdminRoute path={`${path}/admin/show/orders`}>
-                                <AllOrders></AllOrders>
-                            </AdminRoute>
-                            <AdminRoute path={`${path}/admin/makeadmin`}>
-                                <MakeAdmin></MakeAdmin>
-                            </AdminRoute>
-                            <UserRoute path={`${path}/user/show/orders`}>
-                                <MyOrders></MyOrders>
-                            </UserRoute>
-                            <UserRoute path={`${path}/user/add/reviews`}>
-                                <AddReviews></AddReviews>
-                            </UserRoute>
-                            <UserRoute path={`${path}/user/show/reviews`}>
-                                <MyReviews></MyReviews>
-                            </UserRoute>
-                            <UserRoute path={`${path}/user/payments`}>
-                                <Pay></Pay>
-                            </UserRoute>
-                            <UserRoute path={`${path}/user/show/payments/:orderID`}>
-                                <Pay></Pay>
-                            </UserRoute>
-                        </Switch>
+                        <Routes>
+                            <Route index element={<DashBoardHome></DashBoardHome>} />
+                            <Route path="admin/add/bycycle" element={<AdminRoute><AddBicycle></AddBicycle></AdminRoute>} />
+                            <Route path="admin/show/bicycles" element={<AdminRoute><AllBicycles></AllBicycles></AdminRoute>} />
+                            <Route path="admin/show/orders" element={<AdminRoute><AllOrders></AllOrders></AdminRoute>} />
+                            <Route path="admin/makeadmin" element={<AdminRoute><MakeAdmin></MakeAdmin></AdminRoute>} />
+                            <Route path="user/show/orders" element={<UserRoute><MyOrders></MyOrders></UserRoute>} />
+                            <Route path="user/add/reviews" element={<UserRoute><AddReviews></AddReviews></UserRoute>} />
+                            <Route path="user/show/reviews" element={<UserRoute><MyReviews></MyReviews></UserRoute>} />
+                            <Route path="user/payments" element={<UserRoute><Pay></Pay></UserRoute>} />
+                            <Route path="user/show/payments/:orderID" element={<UserRoute><Pay></Pay></UserRoute>} />
+                        </Routes>
                     </div>
                 </div>
 

@@ -1,3 +1,4 @@
+import { API_URL } from '../../../api';
 import axios from 'axios';
 import React, { useState } from 'react';
 
@@ -27,7 +28,7 @@ const AddBicycle = () => {
         e.preventDefault();
         setSuccess(false)
         setError(false)
-        axios.post('https://hero-cycle-server-side-production.up.railway.app/cycle', singleCycle)
+        axios.post(`${API_URL}/cycle`, singleCycle)
             .then(result => {
                 if (result.data.status === 401) { setError(true) }
                 else { setSuccess(true) }

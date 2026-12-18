@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useHistory, useLocation } from 'react-router';
+import { useNavigate, useLocation } from 'react-router-dom';
 import useAuth from '../../../../Hooks/useAuth';
 
 const Login = () => {
@@ -7,7 +7,7 @@ const Login = () => {
     const { signInGoogle, signInEmailPass, error } = useAuth();
     const [userInfo, setUserInfo] = useState({});
     const location = useLocation();
-    const history = useHistory();
+    const navigate = useNavigate();
     const redirect_uri = location.state?.from || '/home';
 
     // Get Input Values
@@ -19,13 +19,13 @@ const Login = () => {
 
     // Google POP up login 
     const handleGoogleLogin = () => {
-        signInGoogle(history, redirect_uri);
+        signInGoogle(navigate, redirect_uri);
     }
 
     // Handle login form with given password and email 
     const handleLoginForm = (e) => {
         e.preventDefault();
-        signInEmailPass(userInfo?.email, userInfo?.pass, history, redirect_uri);
+        signInEmailPass(userInfo?.email, userInfo?.pass, navigate, redirect_uri);
     }
 
     return (

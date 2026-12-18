@@ -1,3 +1,4 @@
+import { API_URL } from '../../../api';
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import './UpdateBicycles.css'
@@ -12,7 +13,7 @@ const UpdateBicycles = (props) => {
         setLoading(true)
         setSuccess(false)
         setError(false)
-        axios.get(`https://hero-cycle-server-side-production.up.railway.app/cycles/${getCycleID}`)
+        axios.get(`${API_URL}/cycles/${getCycleID}`)
             .then(result => {
                 if (result?.data?.model) {
                     setSingleCycleInfo(result.data);
@@ -39,7 +40,7 @@ const UpdateBicycles = (props) => {
         setSuccess(false)
         setError(false)
         setRefreshed(false)
-        axios.put('https://hero-cycle-server-side-production.up.railway.app/cycle', getSingleCycleInfo, { headers })
+        axios.put(`${API_URL}/cycle`, getSingleCycleInfo, { headers })
             .then(result => {
                 if (result.data.status === 401) { setError(true) }
                 else {

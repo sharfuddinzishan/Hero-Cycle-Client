@@ -1,3 +1,4 @@
+import { API_URL } from '../../../api';
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import useAuth from './../../../Hooks/useAuth';
@@ -9,7 +10,7 @@ const MyReviews = () => {
     const [reviews, setReviews] = useState([]);
 
     useEffect(() => {
-        axios.get(`https://hero-cycle-server-side-production.up.railway.app/user/reviews?email=${user?.email}`)
+        axios.get(`${API_URL}/user/reviews?email=${user?.email}`)
             .then(result => {
                 if (result.data) {
                     setReviews(result.data)
@@ -32,7 +33,7 @@ const MyReviews = () => {
         else {
             // setReviewAction(false);
             setLoadingReview(true);
-            axios.delete(`https://hero-cycle-server-side-production.up.railway.app/reviews/${reviewID}`, { headers })
+            axios.delete(`${API_URL}/reviews/${reviewID}`, { headers })
                 .then(result => {
                     if (result.data.deletedCount) {
                         // setReviewAction(true);

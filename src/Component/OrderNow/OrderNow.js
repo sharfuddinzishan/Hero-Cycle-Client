@@ -1,6 +1,7 @@
+import { API_URL } from '../../api';
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
-import { useParams, useHistory } from 'react-router';
+import { useParams, useNavigate } from 'react-router-dom';
 import useAuth from '../../Hooks/useAuth';
 import './OrderNow.css'
 
@@ -50,7 +51,7 @@ const OrderNow = () => {
     const { user,isAdmin } = useAuth()
     console.log('Admin ', isAdmin)
     console.log('User ', user)
-    let history=useHistory()
+    let navigate=useNavigate()
     let { cycleID } = useParams();
 
     const [getSingleCycleInfo, setSingleCycleInfo] = useState({});
@@ -66,7 +67,7 @@ const OrderNow = () => {
     
     useEffect(() => {
         setLoading(true)
-        axios.get(`https://hero-cycle-server-side-production.up.railway.app/cycles/${cycleID}`)
+        axios.get(`${API_URL}/cycles/${cycleID}`)
             .then(result => {
                 if (result?.data?.model) {
                     setSingleCycleInfo(result.data);
@@ -101,12 +102,12 @@ const OrderNow = () => {
         setSuccess(false)
         setError(false)
 
-        axios.post('https://hero-cycle-server-side-production.up.railway.app/order', copyCycle, { headers })
+        axios.post(`${API_URL}/order`, copyCycle, { headers })
             .then(result => {
                 if (result.data.status === 401) { setError(true) }
                 else {
                     setSuccess(true)
-                    history.replace('/dashboard/user/show/orders')
+                    navigate('/dashboard/user/show/orders', { replace: true })
                 }
             })
             .catch(e => setError(true))

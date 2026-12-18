@@ -1,3 +1,4 @@
+import { API_URL } from '../../../api';
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 
@@ -11,7 +12,7 @@ const MyOrder = (props) => {
 
     useEffect(() => {
         setLoadingSingleCycle(true)
-        axios.get(`https://hero-cycle-server-side-production.up.railway.app/cycles/${getOrder.cycleID}`)
+        axios.get(`${API_URL}/cycles/${getOrder.cycleID}`)
             .then(result => {
                 // console.log(result)
                 if (result?.data?.model) {

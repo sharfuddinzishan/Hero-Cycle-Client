@@ -1,3 +1,4 @@
+import { API_URL } from '../../../api';
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import useFirebase from '../../../Hooks/useFirebase';
@@ -13,7 +14,7 @@ const UpdateOrders = (props) => {
         setLoading(true)
         setSuccess(false)
         setError(false)
-        axios.get(`https://hero-cycle-server-side-production.up.railway.app/orders/${getOrderID}`)
+        axios.get(`${API_URL}/orders/${getOrderID}`)
             .then(result => {
                 if (result?.data?.model) {
                     setSingleOrderDetails(result.data);
@@ -43,7 +44,7 @@ const UpdateOrders = (props) => {
         setSuccess(false)
         setError(false)
         setRefreshed(false)
-        axios.put('https://hero-cycle-server-side-production.up.railway.app/order', getSingleOrderDetails, { headers })
+        axios.put(`${API_URL}/order`, getSingleOrderDetails, { headers })
             .then(result => {
                 // console.log(result)
                 if (!result?.data?.modifiedCount) { setError(true) }

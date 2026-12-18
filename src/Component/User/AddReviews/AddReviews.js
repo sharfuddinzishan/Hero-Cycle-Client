@@ -1,3 +1,4 @@
+import { API_URL } from '../../../api';
 import axios from 'axios';
 import React, { useState } from 'react';
 import useAuth from '../../../Hooks/useAuth';
@@ -30,7 +31,7 @@ const AddReviews = () => {
         };
         setSuccess(false)
         setError(false)
-        axios.post('https://hero-cycle-server-side-production.up.railway.app/reviews', getReview, { headers })
+        axios.post(`${API_URL}/reviews`, getReview, { headers })
             .then(result => {
                 // console.log('Revies ', result)
                 if (!result.data.insertedId) { setError(true) }

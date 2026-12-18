@@ -34,10 +34,7 @@ const Header = () => {
                                             {/* Used To highlight  */}
                                             <NavLink className="nav-link"
                                                 to="/account"
-                                                activeStyle={{
-                                                    fontWeight: "bold",
-                                                    color: "#636"
-                                                }}>
+                                                style={({ isActive }) => isActive ? { fontWeight: "bold", color: "#636" } : undefined}>
                                                 Register
                                             </NavLink>
                                         </li>
@@ -49,20 +46,14 @@ const Header = () => {
                                             <li className="nav-item">
                                                 <NavLink className="nav-link"
                                                     to="/dashboard"
-                                                    activeStyle={{
-                                                        fontWeight: "bold",
-                                                        color: "#636"
-                                                    }}>
+                                                    style={({ isActive }) => isActive ? { fontWeight: "bold", color: "#636" } : undefined}>
                                                     Dashboard
                                                 </NavLink>
                                             </li>
                                             <li className="nav-item">
                                                 <NavLink onClick={logOut} className="nav-link"
                                                     to="/"
-                                                    activeStyle={{
-                                                        fontWeight: "bold",
-                                                        color: "#EE4949"
-                                                    }}>
+                                                    style={({ isActive }) => isActive ? { fontWeight: "bold", color: "#EE4949" } : undefined}>
                                                     LogOut
                                                 </NavLink>
                                             </li>
