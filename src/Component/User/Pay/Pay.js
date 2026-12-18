@@ -13,7 +13,11 @@ const Pay = () => {
     const [getSingleOrderDetails, setSingleOrderDetails] = useState({});
     const [load,setLoad]=useState(false)
     useEffect(() => {
-        orderID && axios.get(`${API_URL}/orders/${orderID}`)
+        const token = localStorage.getItem('tokenID')
+        let headers = {
+            "authorization": 'Bearer ' + token
+        };
+        orderID && axios.get(`${API_URL}/orders/${orderID}`, { headers })
             .then(result => {
                 // console.log(result)
                 // console.log(result.data)

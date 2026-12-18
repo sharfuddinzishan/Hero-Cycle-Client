@@ -20,7 +20,11 @@ const MyOrders = () => {
     useEffect(() => {
         setLoader(true);
         let url = `${API_URL}/user/orders?email=${user?.email}`
-        axios.get(url)
+        const token = localStorage.getItem('tokenID')
+        let headers = {
+            "authorization": 'Bearer ' + token
+        };
+        axios.get(url, { headers })
             .then(result => {
                 console.log(result?.data.length)
                 if (result.data.length) {

@@ -14,7 +14,11 @@ const UpdateOrders = (props) => {
         setLoading(true)
         setSuccess(false)
         setError(false)
-        axios.get(`${API_URL}/orders/${getOrderID}`)
+        const token = localStorage.getItem('tokenID')
+        let headers = {
+            "authorization": 'Bearer ' + token
+        };
+        axios.get(`${API_URL}/orders/${getOrderID}`, { headers })
             .then(result => {
                 if (result?.data?.model) {
                     setSingleOrderDetails(result.data);

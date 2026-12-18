@@ -19,7 +19,11 @@ const AllOrders = () => {
     useEffect(() => {
         setLoader(true);
         let url = `${API_URL}/user/orders`
-        axios.get(url)
+        const token = localStorage.getItem('tokenID')
+        let headers = {
+            "authorization": 'Bearer ' + token
+        };
+        axios.get(url, { headers })
             .then(result => {
                 if (result.data.length) {
                     setOrders(result.data)
