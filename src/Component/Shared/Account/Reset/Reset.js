@@ -23,7 +23,7 @@ const Reset = () => {
     }
     return (
         <>
-            <h1 className="text-center text-light">Rest Panel</h1>
+            <h1 className="text-center text-dark">Rest Panel</h1>
             {error.length ? <p className="h6 text-muted">{error}</p> : ''}
             <form onSubmit={handleResetForm}>
                 <div className="mb-3">

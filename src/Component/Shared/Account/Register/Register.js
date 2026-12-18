@@ -2,11 +2,12 @@ import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import initialization from '../../../../firebase/firebaseInitialize';
 import useAuth from '../../../../Hooks/useAuth';
+import GoogleButton from '../../GoogleButton/GoogleButton';
 
 initialization();
 const Register = () => {
     // Get Firebase settings  from custom hook
-    const { createUser, error } = useAuth();
+    const { createUser, signInGoogle, error } = useAuth();
     const [userInfo, setUserInfo] = useState({});
     const location = useLocation();
     const navigate = useNavigate();
@@ -32,8 +33,8 @@ const Register = () => {
 
     return (
         <>
-            <div className="container p-5">
-                <h1 className="text-center text-light">Register Here</h1>
+            <div className="container p-3 p-md-5">
+                <h1 className="text-center text-dark">Register Here</h1>
                 {error?.length ? <p className="h6 text-muted">{error}</p> : ''}
                 <form onSubmit={handleRegistrationForm}>
                     <div className="mb-3">
@@ -55,8 +56,13 @@ const Register = () => {
                         <input name="pass2" onChange={handleInput} type="password" className="form-control" required />
                         <span className="form-text">Provide Same Password Again</span>
                     </div>
-                    <button type="submit" className="btn btn-primary">Submit</button>
+                    <button type="submit" className="btn btn-primary w-100">Submit</button>
                 </form>
+                <GoogleButton onClick={() => signInGoogle(navigate, redirect_uri)} />
+                <div className="alert alert-info mt-4">
+                    <p className="mb-1"><b>Demo Admin:</b> admin@herocycle.com / 123456</p>
+                    <p className="mb-0"><b>Demo User:</b> user@herocycle.com / 123456</p>
+                </div>
             </div>
         </>
     );
