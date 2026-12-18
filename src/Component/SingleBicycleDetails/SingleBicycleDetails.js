@@ -1,4 +1,4 @@
-import { API_URL } from '../../api';
+import { API_URL, smallImage } from '../../api';
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -39,7 +39,7 @@ const SingleBicycleDetails = (props) => {
                 {
                     !loading && <>
                         <div className="col-12 col-md-5">
-                            <img className="img-fluid" src={getSingleCycleInfo.picture} alt="" />
+                            <img className="img-fluid" loading="lazy" decoding="async" src={smallImage(getSingleCycleInfo.picture, 800)} alt="" />
                         </div>
                         <div className="col-12 col-md-7">
                             <table id="all-bicycles" className="ms-auto table able-sm w-75">

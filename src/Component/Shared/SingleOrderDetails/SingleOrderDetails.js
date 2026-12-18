@@ -1,4 +1,4 @@
-import { API_URL } from '../../../api';
+import { API_URL, smallImage } from '../../../api';
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 const SingleOrderDetails = (props) => {
@@ -30,7 +30,7 @@ const SingleOrderDetails = (props) => {
                 {
                     !loadingCycleInfo && <>
                         <div className="col-12 col-md-3">
-                            <img className="img-fluid" src={getSingleCycleInfo.picture} alt="" />
+                            <img className="img-fluid" loading="lazy" decoding="async" src={smallImage(getSingleCycleInfo.picture, 600)} alt="" />
                             <h6 className="text-success fw-bold">Shipping Address</h6>
                             <p className="text-muted"><small>{getSingleOrderDetails.shippingAddress}</small></p>
                         </div>

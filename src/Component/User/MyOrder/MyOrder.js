@@ -1,4 +1,4 @@
-import { API_URL } from '../../../api';
+import { API_URL, smallImage } from '../../../api';
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 
@@ -46,7 +46,7 @@ const MyOrder = (props) => {
                                 <h5 className="">Price: <span className="fw-bold text-info">{getOrder?.price}</span></h5>
                             </div>
                             <div className="col-12 col-sm-4">
-                                <img src={getSingleCycleInfo?.picture}
+                                <img src={smallImage(getSingleCycleInfo?.picture, 200)} loading="lazy" decoding="async"
                                     className="card-img-top img-fluid ms-auto" alt="..."
                                     style={{ width: '70px', height: '70px' }}
                                 />

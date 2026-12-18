@@ -1,4 +1,4 @@
-import { API_URL } from '../../api';
+import { API_URL, smallImage } from '../../api';
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
@@ -222,7 +222,7 @@ const OrderNow = () => {
                         </div>
                         {/* End Of Order Form  */}
                         <div className="col-12 col-md-3">
-                            <img src={getSingleCycleInfo?.picture} className="img-fluid bg-info rounded-pill mb-1 img-thumbnail" alt="" />
+                            <img src={smallImage(getSingleCycleInfo?.picture, 600)} loading="lazy" decoding="async" className="img-fluid bg-info rounded-pill mb-1 img-thumbnail" alt="" />
                             <div className="accordion mb-2" id="accordionExample">
                                 <div className="accordion-item border-2 border-top">
                                     <h2 className="accordion-header" id="headingOne">

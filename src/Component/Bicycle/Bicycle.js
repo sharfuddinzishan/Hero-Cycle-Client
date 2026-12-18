@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { smallImage } from '../../api';
 
 const Bicycle = (props) => {
     const {
@@ -11,12 +12,16 @@ const Bicycle = (props) => {
         frameSize,
         weight,
         category, } = props.cycle || {}
+    const [imgLoaded, setImgLoaded] = useState(false);
 
 
     return (
         <div className="col">
             <div className="card h-100">
-                <img src={picture} className="card-img-top p-3" alt="Not Available" style={{ height: '200px' }} />
+                {/* Small blur image first, then full image fill up slowly */}
+                <div style={{ height: '200px', backgroundImage: `url(${smallImage(picture, 50)})`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundColor: '#e9ecef' }}>
+                    <img src={smallImage(picture, 600)} className="card-img-top" alt="Not Available" loading="lazy" decoding="async" onLoad={() => setImgLoaded(true)} style={{ height: '200px', width: '100%', objectFit: 'cover', opacity: imgLoaded ? 1 : 0, transition: 'opacity 0.5s' }} />
+                </div>
                 <div className="card-body">
                     <h5 className="card-title text-center">{model}</h5>
                     <p className="card-text">{overview.slice(0, 60) + '....'}</p>
