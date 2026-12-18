@@ -216,7 +216,7 @@ const OrderNow = () => {
                                     />
                                 </div>
                                 {
-                                    !isAdmin && user?.email && <button className="d-block ms-auto btn btn-primary fw-bold">Checkout</button>
+                                    user?.email && <button className="d-block ms-auto btn btn-primary fw-bold">Checkout</button>
                                 }
                             </form>
                         </div>
